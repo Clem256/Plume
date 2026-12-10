@@ -1,0 +1,366 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plume — notes-projet.md (Aperçu)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#0F172A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E2E8F0',
+        'light-on-primary-container': '#0F172A',
+        'light-secondary': '#475569',
+        'light-on-secondary': '#FFFFFF',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#1E293B',
+        'light-surface': '#F8FAFC',
+        'light-on-surface': '#1E293B',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F5F9',
+        'light-surface-container': '#E2E8F0',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#94A3B8',
+        'light-outline-variant': '#E2E8F0',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#7F1D1D',
+        'dark-primary': '#0284C7',
+        'dark-on-primary': '#131313',
+        'dark-primary-container': '#131B2E',
+        'dark-on-primary-container': '#38BDF8',
+        'dark-secondary': '#38BDF8',
+        'dark-on-secondary': '#0B101D',
+        'dark-accent-coral': '#F43F5E',
+        'dark-on-accent-coral': '#1E1E1E',
+        'dark-accent-coral-soft': '#FB7185',
+        'dark-background': '#0B101D',
+        'dark-on-background': '#E2E8F0',
+        'dark-surface': '#0B101D',
+        'dark-on-surface': '#E2E8F0',
+        'dark-surface-container-lowest': '#080C16',
+        'dark-surface-container-low': '#131B2E',
+        'dark-surface-container': '#1E293B',
+        'dark-on-surface-variant': '#94A3B8',
+        'dark-on-surface-muted': '#CBD5E1',
+        'dark-outline': '#334155',
+        'dark-outline-variant': '#1E293B',
+        'dark-error': '#F43F5E',
+        'dark-on-error': '#1E1E1E',
+        'dark-error-container': '#7F1D1D',
+        'dark-on-error-container': '#FCA5A5',
+        'dark-error-border': '#991B1B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'headline': ['"Mona Sans"', 'sans-serif'],
+        'title': ['"Mona Sans"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Fragment Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '24px', fontWeight: '400' }],
+        'label-md': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+        'mono-md': ['15px', { lineHeight: '26px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;family=Fragment+Mono:ital@0;1&amp;family=Mona+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .plume-icon-sm {
+      font-size: 18px;
+    }
+    .plume-editor-area {
+      resize: none;
+      border: none;
+      outline: none;
+      box-shadow: none;
+      background: transparent;
+    }
+    .plume-editor-area:focus {
+      outline: none;
+      box-shadow: none;
+      border: none;
+    }
+    .plume-tooltip {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-2px);
+      transition: opacity 120ms ease-out, transform 120ms ease-out;
+    }
+    .plume-tooltip-trigger:hover .plume-tooltip,
+    .plume-tooltip-trigger:focus-within .plume-tooltip {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface antialiased selection:bg-light-primary selection:text-light-on-primary">
+  <div class="min-h-[1024px] flex flex-col bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Compact GTK4-inspired Header Bar -->
+    <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-gutter-lg py-gutter-sm flex items-center justify-between gap-gutter-md">
+      <!-- Left: Fountain-pen feather icon, filename, unsaved navy dot, muted status label -->
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <span class="inline-flex items-center justify-center w-7 h-7 rounded bg-light-surface-container-low border border-light-outline-variant text-light-primary shrink-0" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"></path>
+            <line x1="16" y1="8" x2="2" y2="22"></line>
+            <line x1="17.5" y1="15" x2="9" y2="15"></line>
+          </svg>
+        </span>
+
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <span id="doc-filename" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface truncate">notes-projet.md</span>
+
+          <span id="unsaved-dot" class="w-2 h-2 rounded-full bg-light-primary shrink-0" title="Modifications non enregistrées" aria-label="Modifications non enregistrées"></span>
+
+          <span id="save-status-label" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant shrink-0">Non enregistré</span>
+        </div>
+      </div>
+
+      <!-- Right: Clean icon buttons with tooltips + Segmented toggle pill -->
+      <div class="flex items-center gap-gutter-md shrink-0">
+        <div class="flex items-center gap-gutter-xs" role="toolbar" aria-label="Actions du fichier">
+          <!-- New (Ctrl+N) -->
+          <div class="relative inline-flex flex-col items-center plume-tooltip-trigger">
+            <button id="btn-new" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Nouveau (Ctrl+N)" aria-describedby="tip-new" class="inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined plume-icon-sm" aria-hidden="true">note_add</span>
+            </button>
+            <div id="tip-new" role="tooltip" class="plume-tooltip absolute top-full mt-1.5 z-30 px-2.5 py-1 rounded bg-light-primary text-light-on-primary font-label text-label-sm whitespace-nowrap">
+              <span data-design-text-token="label-sm">Nouveau (Ctrl+N)</span>
+            </div>
+          </div>
+
+          <!-- Open -->
+          <div class="relative inline-flex flex-col items-center plume-tooltip-trigger">
+            <button id="btn-open" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Ouvrir" aria-describedby="tip-open" class="inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined plume-icon-sm" aria-hidden="true">folder_open</span>
+            </button>
+            <div id="tip-open" role="tooltip" class="plume-tooltip absolute top-full mt-1.5 z-30 px-2.5 py-1 rounded bg-light-primary text-light-on-primary font-label text-label-sm whitespace-nowrap">
+              <span data-design-text-token="label-sm">Ouvrir</span>
+            </div>
+          </div>
+
+          <!-- Save (Ctrl+S) -->
+          <div class="relative inline-flex flex-col items-center plume-tooltip-trigger">
+            <button id="btn-save" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Enregistrer (Ctrl+S)" aria-describedby="tip-save" class="inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined plume-icon-sm" aria-hidden="true">save</span>
+            </button>
+            <div id="tip-save" role="tooltip" class="plume-tooltip absolute top-full mt-1.5 z-30 px-2.5 py-1 rounded bg-light-primary text-light-on-primary font-label text-label-sm whitespace-nowrap">
+              <span data-design-text-token="label-sm">Enregistrer (Ctrl+S)</span>
+            </div>
+          </div>
+
+          <!-- Save As -->
+          <div class="relative inline-flex flex-col items-center plume-tooltip-trigger">
+            <button id="btn-save-as" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Enregistrer sous" aria-describedby="tip-save-as" class="inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined plume-icon-sm" aria-hidden="true">save_as</span>
+            </button>
+            <div id="tip-save-as" role="tooltip" class="plume-tooltip absolute top-full mt-1.5 z-30 px-2.5 py-1 rounded bg-light-primary text-light-on-primary font-label text-label-sm whitespace-nowrap">
+              <span data-design-text-token="label-sm">Enregistrer sous</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="w-px h-5 bg-light-outline-variant" aria-hidden="true"></div>
+
+        <!-- Segmented toggle pill: Aperçu active -->
+        <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+          <div role="tablist" aria-label="Mode d&#39;affichage" class="inline-flex items-center p-0.5 rounded bg-light-surface-container-low border border-light-outline-variant gap-0.5">
+            <button role="tab" id="tab-editer" aria-selected="false" aria-controls="panel-editer" tabindex="-1" type="button" class="px-3 py-1 rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <span data-design-text-token="label-md">Éditer</span>
+            </button>
+            <button role="tab" id="tab-apercu" aria-selected="true" aria-controls="panel-apercu" tabindex="0" type="button" class="px-3 py-1 rounded-sm bg-light-primary text-light-on-primary font-label text-label-md transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <span data-design-text-token="label-md">Aperçu</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Canvas: Centered reading column (max-width 760px) -->
+    <main class="flex-1 w-full flex justify-center">
+      <div class="w-full px-gutter-xl py-section" style="max-width: 760px;">
+
+        <!-- Editor Panel (Hidden by default) -->
+        <section role="tabpanel" id="panel-editer" aria-labelledby="tab-editer" tabindex="0" hidden class="w-full">
+          <label for="markdown-input" class="sr-only">Éditeur Markdown</label>
+          <textarea id="markdown-input" spellcheck="false" rows="26" class="plume-editor-area w-full font-mono text-mono-md text-light-on-surface p-0 leading-relaxed"># Architecture de l&#39;interface Plume
+
+Notes de conception pour la version **0.4.0** sous GTK4 / libadwaita. L&#39;objectif reste une surface d&#39;écriture immédiate, sans barre latérale ni distractions visuelles.
+
+Le moteur de rendu charge la feuille de style `plume-paper.css` au démarrage et applique une largeur maximale de `760px` sur la colonne de lecture.
+
+## Principes directeurs
+
+- **Simplicité radicale** : une seule colonne centrée sur fond papier clair.
+- **Contraste maîtrisé** : encre ardoise sur blanc cassé, accent bleu nuit réservé aux états actifs.
+- **Zéro encombrement** : aucune barre d&#39;outils de mise en forme ni barre d&#39;état permanente.
+
+## Raccourcis clavier essentiels
+
+- **Ctrl+N** : créer un nouveau document vierge
+- **Ctrl+O** : ouvrir un fichier Markdown local
+- **Ctrl+S** : enregistrer les modifications en cours</textarea>
+        </section>
+
+        <!-- Preview Panel (Active by default) -->
+        <section role="tabpanel" id="panel-apercu" aria-labelledby="tab-apercu" tabindex="0" class="w-full">
+          <article id="markdown-preview" class="flex flex-col gap-gutter-lg text-light-on-surface">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-primary pb-gutter-sm border-b border-light-outline-variant">Architecture de l&#39;interface Plume</h1>
+
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty">
+              Notes de conception pour la version <strong class="font-semibold text-light-primary">0.4.0</strong> sous GTK4 / libadwaita. L&#39;objectif reste une surface d&#39;écriture immédiate, sans barre latérale ni distractions visuelles.
+            </p>
+
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty">
+              Le moteur de rendu charge la feuille de style
+              <code class="font-mono text-label-md bg-light-surface-container-low border border-light-outline-variant rounded-sm px-1.5 py-0.5 text-light-primary">plume-paper.css</code>
+              au démarrage et applique une largeur maximale de
+              <code class="font-mono text-label-md bg-light-surface-container-low border border-light-outline-variant rounded-sm px-1.5 py-0.5 text-light-primary">760px</code>
+              sur la colonne de lecture.
+            </p>
+
+            <section class="flex flex-col gap-gutter-sm pt-gutter-xs">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary">Principes directeurs</h2>
+
+              <ul class="list-disc pl-gutter-lg flex flex-col gap-gutter-sm font-body text-body-md text-light-on-surface">
+                <li>
+                  <span data-design-text-token="body-md"><strong class="font-semibold text-light-primary">Simplicité radicale</strong> : une seule colonne centrée sur fond papier clair.</span>
+                </li>
+                <li>
+                  <span data-design-text-token="body-md"><strong class="font-semibold text-light-primary">Contraste maîtrisé</strong> : encre ardoise sur blanc cassé, accent bleu nuit réservé aux états actifs.</span>
+                </li>
+                <li>
+                  <span data-design-text-token="body-md"><strong class="font-semibold text-light-primary">Zéro encombrement</strong> : aucune barre d&#39;outils de mise en forme ni barre d&#39;état permanente.</span>
+                </li>
+              </ul>
+            </section>
+
+            <section class="flex flex-col gap-gutter-sm pt-gutter-xs">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary">Raccourcis clavier essentiels</h2>
+
+              <ul class="list-disc pl-gutter-lg flex flex-col gap-gutter-sm font-body text-body-md text-light-on-surface">
+                <li>
+                  <span data-design-text-token="body-md"><strong class="font-semibold text-light-primary">Ctrl+N</strong> : créer un nouveau document vierge</span>
+                </li>
+                <li>
+                  <span data-design-text-token="body-md"><strong class="font-semibold text-light-primary">Ctrl+O</strong> : ouvrir un fichier Markdown local</span>
+                </li>
+                <li>
+                  <span data-design-text-token="body-md"><strong class="font-semibold text-light-primary">Ctrl+S</strong> : enregistrer les modifications en cours</span>
+                </li>
+              </ul>
+            </section>
+          </article>
+        </section>
+
+      </div>
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      const textarea = document.getElementById('markdown-input');
+      const tabEditer = document.getElementById('tab-editer');
+      const tabApercu = document.getElementById('tab-apercu');
+      const panelEditer = document.getElementById('panel-editer');
+      const panelApercu = document.getElementById('panel-apercu');
+      const unsavedDot = document.getElementById('unsaved-dot');
+      const statusLabel = document.getElementById('save-status-label');
+      const btnSave = document.getElementById('btn-save');
+
+      function setUnsaved(dirty) {
+        if (dirty) {
+          unsavedDot.classList.remove('hidden');
+          statusLabel.textContent = 'Non enregistré';
+        } else {
+          unsavedDot.classList.add('hidden');
+          statusLabel.textContent = 'Enregistré';
+        }
+      }
+
+      function switchMode(mode) {
+        const isEdit = mode === 'edit';
+        tabEditer.setAttribute('aria-selected', isEdit ? 'true' : 'false');
+        tabEditer.setAttribute('tabindex', isEdit ? '0' : '-1');
+        tabApercu.setAttribute('aria-selected', isEdit ? 'false' : 'true');
+        tabApercu.setAttribute('tabindex', isEdit ? '-1' : '0');
+
+        if (isEdit) {
+          tabEditer.className = 'px-3 py-1 rounded-sm bg-light-primary text-light-on-primary font-label text-label-md transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary';
+          tabApercu.className = 'px-3 py-1 rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary';
+          panelEditer.hidden = false;
+          panelApercu.hidden = true;
+          textarea.focus();
+        } else {
+          tabApercu.className = 'px-3 py-1 rounded-sm bg-light-primary text-light-on-primary font-label text-label-md transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary';
+          tabEditer.className = 'px-3 py-1 rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary';
+          panelApercu.hidden = false;
+          panelEditer.hidden = true;
+        }
+      }
+
+      tabEditer.addEventListener('click', function () { switchMode('edit'); });
+      tabApercu.addEventListener('click', function () { switchMode('preview'); });
+      textarea.addEventListener('input', function () { setUnsaved(true); });
+      btnSave.addEventListener('click', function () { setUnsaved(false); });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plume</title>
+</head>
+<body>
+<svg class="sprite" width="0" height="0" aria-hidden="true">
+  <defs>
+    <symbol id="i-new" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="M9 15h6"/></symbol>
+    <symbol id="i-open" viewBox="0 0 24 24"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8"/><path d="M7 3v5h8"/></symbol>
+    <symbol id="i-save-as" viewBox="0 0 24 24"><path d="M13 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v3"/><path d="M7 3v5h8"/><path d="M7 21v-6h4"/><path d="M18.4 12.6a1.8 1.8 0 1 1 2.6 2.6L16 20l-3.5.9.9-3.5z"/></symbol>
+    <symbol id="i-error" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  </defs>
+</svg>
+
+<div id="app">
+  <header class="header">
+    <div class="header-left">
+          <span class="logo" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"></path>
+              <line x1="16" y1="8" x2="2" y2="22"></line>
+              <line x1="17.5" y1="15" x2="9" y2="15"></line>
+            </svg>
+          </span>
+      <span id="doc-filename" class="filename">sans-titre.md</span>
+      <span id="unsaved-dot" class="dot" title="Modifications non enregistrées" hidden></span>
+      <span id="save-status" class="status">Nouveau</span>
+    </div>
+
+    <div class="header-right">
+      <div class="toolbar" role="toolbar" aria-label="Actions du fichier">
+        <div class="tip-wrap">
+          <button id="btn-new" class="icon-btn" type="button" aria-label="Nouveau (Ctrl+N)">
+            <svg class="icon"><use href="#i-new"/></svg>
+          </button>
+          <span class="tooltip" role="tooltip">Nouveau (Ctrl+N)</span>
+        </div>
+        <div class="tip-wrap">
+          <button id="btn-open" class="icon-btn" type="button" aria-label="Ouvrir (Ctrl+O)">
+            <svg class="icon"><use href="#i-open"/></svg>
+          </button>
+          <span class="tooltip" role="tooltip">Ouvrir (Ctrl+O)</span>
+        </div>
+        <div class="tip-wrap">
+          <button id="btn-save" class="icon-btn" type="button" aria-label="Enregistrer (Ctrl+S)">
+            <svg class="icon"><use href="#i-save"/></svg>
+          </button>
+          <span class="tooltip" role="tooltip">Enregistrer (Ctrl+S)</span>
+        </div>
+        <div class="tip-wrap">
+          <button id="btn-save-as" class="icon-btn" type="button" aria-label="Enregistrer sous (Ctrl+Maj+S)">
+            <svg class="icon"><use href="#i-save-as"/></svg>
+          </button>
+          <span class="tooltip" role="tooltip">Enregistrer sous (Ctrl+Maj+S)</span>
+        </div>
+      </div>
+
+      <div class="separator" aria-hidden="true"></div>
+
+      <div class="segmented" role="tablist" aria-label="Mode d'affichage">
+        <button role="tab" id="tab-editer" aria-selected="true" aria-controls="panel-editer" tabindex="0" type="button">Éditer</button>
+        <button role="tab" id="tab-apercu" aria-selected="false" aria-controls="panel-apercu" tabindex="-1" type="button">Aperçu</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="error-banner" class="banner" role="alert" hidden>
+    <div class="banner-text">
+      <svg class="icon" aria-hidden="true"><use href="#i-error"/></svg>
+      <span id="error-text"></span>
+    </div>
+    <button id="btn-dismiss-error" class="banner-close" type="button" aria-label="Fermer la notification d'erreur">
+      <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+    </button>
+  </div>
+
+  <main id="main">
+    <div id="canvas" class="canvas is-edit">
+      <section role="tabpanel" id="panel-editer" aria-labelledby="tab-editer" class="panel panel-edit">
+        <label for="markdown-input" class="sr-only">Éditeur Markdown</label>
+        <textarea id="markdown-input" class="editor" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+      </section>
+      <section role="tabpanel" id="panel-apercu" aria-labelledby="tab-apercu" class="panel" hidden>
+        <article id="markdown-preview" class="preview"></article>
+      </section>
+    </div>
+  </main>
+</div>
+
+<div id="dialog-root" class="scrim" hidden>
+  <div role="dialog" aria-modal="true" aria-labelledby="dialog-title" aria-describedby="dialog-body" class="dialog">
+    <div class="dialog-text">
+      <h2 id="dialog-title"></h2>
+      <p id="dialog-body"></p>
+    </div>
+    <div class="dialog-actions">
+      <button id="btn-discard" type="button" class="btn btn-text">Fermer sans enregistrer</button>
+      <button id="btn-cancel" type="button" class="btn btn-outline">Annuler</button>
+      <button id="btn-confirm-save" type="button" class="btn btn-primary">Enregistrer</button>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

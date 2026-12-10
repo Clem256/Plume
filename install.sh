@@ -3,7 +3,7 @@ set -euo pipefail
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 ICON_SRC="$REPO_DIR/assets/logo.png"
-DESKTOP_SRC="$REPO_DIR/data/plume.desktop"
+DESKTOP_SRC="$REPO_DIR/packaging/plume.desktop"
 
 ICON_DEST_DIR="$HOME/.local/share/icons/hicolor/256x256/apps"
 DESKTOP_DEST_DIR="$HOME/.local/share/applications"

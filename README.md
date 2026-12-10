@@ -24,9 +24,11 @@ Sous Linux, Tauri s’appuie sur **WebKitGTK**. Son installation peut être requ
 ## Fonctionnalités du MVP
 
 - [ ] Ouvrir un fichier `.md` ou `.markdown` passé à l’application, notamment depuis un double-clic.
+- [ ] Créer un nouveau document Markdown, notamment avec `Ctrl+N`.
 - [ ] Éditer le contenu dans une zone de texte simple.
 - [ ] Afficher un aperçu Markdown lisible, avec possibilité de basculer entre édition et aperçu.
-- [ ] Enregistrer le fichier avec `Ctrl+S`.
+- [ ] Enregistrer un document existant avec `Ctrl+S`.
+- [ ] Proposer « Enregistrer sous… » pour enregistrer un nouveau document, avec `.md` comme extension par défaut.
 - [ ] Afficher l’état non enregistré du document.
 - [ ] Avertir avant de quitter ou de fermer le document si des modifications ne sont pas enregistrées.
 - [ ] Gérer proprement les erreurs de lecture et d’écriture, avec un message compréhensible.

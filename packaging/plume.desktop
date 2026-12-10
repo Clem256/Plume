@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Plume
+GenericName=Markdown Editor
+GenericName[fr]=Éditeur Markdown
+Comment=Lightweight desktop Markdown editor
+Comment[fr]=Éditeur Markdown de bureau léger
+Exec=plume %F
+Icon=plume
+Terminal=false
+Categories=Office;TextEditor;Utility;
+MimeType=text/markdown;text/x-markdown;
+StartupWMClass=plume

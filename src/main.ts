@@ -3,7 +3,7 @@ import { listen } from "@tauri-apps/api/event";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import * as api from "./api";
 
-const DEFAULT_NAME = "sans-titre.md";
+const DEFAULT_NAME = "untitled.md";
 const OPEN_REQUESTED_EVENT = "plume://open-requested";
 
 type Mode = "edit" | "preview";
@@ -11,7 +11,7 @@ type Choice = "save" | "discard" | "cancel";
 
 function el<T extends HTMLElement>(id: string): T {
   const node = document.getElementById(id);
-  if (!node) throw new Error(`Élément #${id} introuvable`);
+  if (!node) throw new Error(`Element #${id} not found`);
   return node as T;
 }
 
@@ -59,14 +59,14 @@ function refreshStatus(): void {
   const dirty = isDirty();
   filenameEl.textContent = doc.name;
   dotEl.hidden = !dirty;
-  statusEl.textContent = dirty ? "Non enregistré" : doc.hasFile ? "Enregistré" : "Nouveau";
+  statusEl.textContent = dirty ? "Unsaved" : doc.hasFile ? "Saved" : "New";
   statusEl.dataset.state = dirty ? "dirty" : doc.hasFile ? "saved" : "new";
   panelEdit.classList.toggle("is-empty", textarea.value === "");
   void appWindow.setTitle(`${dirty ? "• " : ""}${doc.name} — Plume`).catch(() => {});
   scheduleStats();
 }
 
-/* ── Barre d'état : position du curseur et compteurs ── */
+/* ── Status bar: cursor position and counters ── */
 
 let statsQueued = false;
 
@@ -79,9 +79,9 @@ function scheduleStats(): void {
     const words = text.trim() ? text.trim().split(/\s+/).length : 0;
     const chars = text.length;
     const minutes = Math.ceil(words / 220);
-    const plural = (n: number, w: string) => `${n.toLocaleString("fr-FR")} ${w}${n > 1 ? "s" : ""}`;
+    const plural = (n: number, w: string) => `${n.toLocaleString("en-US")} ${w}${n > 1 ? "s" : ""}`;
     statCount.textContent =
-      `${plural(words, "mot")} · ${plural(chars, "caractère")}` + (words > 0 ? ` · ~${minutes} min` : "");
+        `${plural(words, "word")} · ${plural(chars, "character")}` + (words > 0 ? ` · ~${minutes} min` : "");
 
     const pos = textarea.selectionStart;
     const before = text.slice(0, pos);
@@ -91,7 +91,7 @@ function scheduleStats(): void {
   });
 }
 
-/* ── Thème clair / sombre (suit le système tant que l'utilisateur n'a pas choisi) ── */
+/* ── Light / dark theme (follows the system until the user picks one) ── */
 
 function applyTheme(theme: "light" | "dark"): void {
   document.documentElement.dataset.theme = theme;
@@ -112,7 +112,7 @@ btnTheme.addEventListener("click", () => {
   try {
     localStorage.setItem("plume-theme", next);
   } catch {
-    /* stockage indisponible : le choix vaut pour cette session */
+    /* storage unavailable: the choice only applies to this session */
   }
 });
 
@@ -179,7 +179,7 @@ async function save(forceDialog = false): Promise<boolean> {
   const content = textarea.value;
   try {
     const name = forceDialog ? await api.saveDocumentAs(content) : await api.saveDocument(content);
-    if (name === null) return false; // annulé
+    if (name === null) return false; // cancelled
     doc.name = name;
     doc.hasFile = true;
     doc.savedContent = content;
@@ -198,10 +198,10 @@ function askUnsaved(kind: "close" | "continue"): Promise<Choice> {
     const previouslyFocused = document.activeElement as HTMLElement | null;
     dialogTitle.textContent =
         kind === "close"
-            ? "Enregistrer les modifications avant de fermer ?"
-            : "Enregistrer les modifications avant de continuer ?";
-    dialogBody.textContent = `Le document « ${doc.name} » contient des modifications non enregistrées qui seront perdues.`;
-    btnDiscard.textContent = kind === "close" ? "Fermer sans enregistrer" : "Ne pas enregistrer";
+            ? "Save changes before closing?"
+            : "Save changes before continuing?";
+    dialogBody.textContent = `The document "${doc.name}" has unsaved changes that will be lost.`;
+    btnDiscard.textContent = kind === "close" ? "Close without saving" : "Don't save";
 
     const buttons = [btnDiscard, btnCancel, btnConfirmSave];
 
@@ -237,7 +237,7 @@ function askUnsaved(kind: "close" | "continue"): Promise<Choice> {
   });
 }
 
-/** true si on peut poursuivre (rien à perdre, enregistré, ou abandon explicite). */
+/** true if we can proceed (nothing to lose, saved, or explicitly discarded). */
 async function guardUnsaved(kind: "close" | "continue"): Promise<boolean> {
   if (!isDirty()) return true;
   const choice = await askUnsaved(kind);

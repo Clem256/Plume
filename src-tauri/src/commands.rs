@@ -33,7 +33,7 @@ pub struct OpenedDocument {
 fn lock<T>(mutex: &Mutex<T>) -> Result<MutexGuard<'_, T>, String> {
     mutex
         .lock()
-        .map_err(|_| "Erreur interne : état de l'application indisponible.".to_string())
+        .map_err(|_| "Internal error: application state unavailable.".to_string())
 }
 
 fn open_path(state: &AppState, path: PathBuf) -> Result<OpenedDocument, String> {
@@ -53,7 +53,7 @@ fn save_as_impl(
     let mut dialog = app
         .dialog()
         .file()
-        .set_title("Enregistrer sous")
+        .set_title("Save as")
         .add_filter("Markdown", &["md", "markdown"]);
     match &current {
         Some(path) => {
@@ -99,9 +99,9 @@ pub async fn open_file_dialog(
     let Some(picked) = app
         .dialog()
         .file()
-        .set_title("Ouvrir un document Markdown")
+        .set_title("Open a Markdown document")
         .add_filter("Markdown", &["md", "markdown"])
-        .add_filter("Texte brut", &["txt"])
+        .add_filter("Plain text", &["txt"])
         .blocking_pick_file()
     else {
         return Ok(None);
@@ -144,9 +144,9 @@ pub async fn save_document_as(
 #[tauri::command]
 pub fn open_external(app: AppHandle, url: String) -> Result<(), String> {
     if !markdown::is_safe_external_url(&url) {
-        return Err("Ce type de lien ne peut pas être ouvert.".to_string());
+        return Err("This type of link cannot be opened.".to_string());
     }
     app.opener()
         .open_url(url, None::<&str>)
-        .map_err(|e| format!("Impossible d'ouvrir le lien : {e}"))
+        .map_err(|e| format!("Unable to open the link: {e}"))
 }

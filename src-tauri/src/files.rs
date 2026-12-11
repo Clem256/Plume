@@ -4,16 +4,16 @@ use std::io;
 use std::path::{Path, PathBuf};
 
 pub const MAX_FILE_SIZE: u64 = 10 * 1024 * 1024;
-pub const DEFAULT_NAME: &str = "sans-titre.md";
+pub const DEFAULT_NAME: &str = "untitled.md";
 
 fn io_message(verb: &str, err: &io::Error) -> String {
     let reason = match err.kind() {
-        io::ErrorKind::NotFound => "fichier ou dossier introuvable".to_string(),
-        io::ErrorKind::PermissionDenied => "permission refusée".to_string(),
-        io::ErrorKind::StorageFull => "espace disque insuffisant".to_string(),
-        _ => format!("erreur système ({err})"),
+        io::ErrorKind::NotFound => "file or folder not found".to_string(),
+        io::ErrorKind::PermissionDenied => "permission denied".to_string(),
+        io::ErrorKind::StorageFull => "not enough disk space".to_string(),
+        _ => format!("system error ({err})"),
     };
-    format!("Impossible de {verb} le fichier : {reason}.")
+    format!("Unable to {verb} the file: {reason}.")
 }
 
 pub fn read_markdown_file(path: &Path) -> Result<String, String> {
@@ -21,25 +21,25 @@ pub fn read_markdown_file(path: &Path) -> Result<String, String> {
 }
 
 pub fn read_markdown_file_with_limit(path: &Path, max_size: u64) -> Result<String, String> {
-    let meta = fs::metadata(path).map_err(|e| io_message("ouvrir", &e))?;
+    let meta = fs::metadata(path).map_err(|e| io_message("open", &e))?;
     if !meta.is_file() {
-        return Err("Impossible d'ouvrir ce chemin : ce n'est pas un fichier.".into());
+        return Err("Unable to open this path: it is not a file.".into());
     }
     if meta.len() > max_size {
         return Err(format!(
-            "Ce fichier est trop volumineux ({} Mo) : Plume ouvre les documents jusqu'à {} Mo.",
+            "This file is too large ({} MB): Plume opens documents up to {} MB.",
             meta.len() / (1024 * 1024),
             max_size / (1024 * 1024)
         ));
     }
-    let bytes = fs::read(path).map_err(|e| io_message("lire", &e))?;
+    let bytes = fs::read(path).map_err(|e| io_message("read", &e))?;
     let text = String::from_utf8(bytes)
-        .map_err(|_| "Ce fichier n'est pas un texte UTF-8 valide : il ne peut pas être ouvert.".to_string())?;
+        .map_err(|_| "This file is not valid UTF-8 text: it cannot be opened.".to_string())?;
     Ok(text.strip_prefix('\u{feff}').map(str::to_owned).unwrap_or(text))
 }
 
 pub fn write_text_file(path: &Path, content: &str) -> Result<(), String> {
-    fs::write(path, content).map_err(|e| io_message("enregistrer", &e))
+    fs::write(path, content).map_err(|e| io_message("save", &e))
 }
 
 pub fn with_default_extension(mut path: PathBuf) -> PathBuf {

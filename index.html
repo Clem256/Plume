@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -35,53 +35,53 @@
         <img src="assets/logo.png" alt="" class="icon" />
       </span>
       <div class="doc-id">
-        <span id="doc-filename" class="filename">sans-titre.md</span>
-        <span id="unsaved-dot" class="dot" title="Modifications non enregistrées" hidden></span>
+        <span id="doc-filename" class="filename">untitled.md</span>
+        <span id="unsaved-dot" class="dot" title="Unsaved changes" hidden></span>
       </div>
-      <span id="save-status" class="status" data-state="new">Nouveau</span>
+      <span id="save-status" class="status" data-state="new">New</span>
     </div>
 
     <div class="header-right">
-      <div class="toolbar" role="toolbar" aria-label="Actions du fichier">
+      <div class="toolbar" role="toolbar" aria-label="File actions">
         <div class="tip-wrap">
-          <button id="btn-new" class="icon-btn" type="button" aria-label="Nouveau (Ctrl+N)">
+          <button id="btn-new" class="icon-btn" type="button" aria-label="New (Ctrl+N)">
             <svg class="icon"><use href="#i-new"/></svg>
           </button>
-          <span class="tooltip" role="tooltip">Nouveau <kbd>Ctrl N</kbd></span>
+          <span class="tooltip" role="tooltip">New <kbd>Ctrl N</kbd></span>
         </div>
         <div class="tip-wrap">
-          <button id="btn-open" class="icon-btn" type="button" aria-label="Ouvrir (Ctrl+O)">
+          <button id="btn-open" class="icon-btn" type="button" aria-label="Open (Ctrl+O)">
             <svg class="icon"><use href="#i-open"/></svg>
           </button>
-          <span class="tooltip" role="tooltip">Ouvrir <kbd>Ctrl O</kbd></span>
+          <span class="tooltip" role="tooltip">Open <kbd>Ctrl O</kbd></span>
         </div>
         <div class="tip-wrap">
-          <button id="btn-save" class="icon-btn" type="button" aria-label="Enregistrer (Ctrl+S)">
+          <button id="btn-save" class="icon-btn" type="button" aria-label="Save (Ctrl+S)">
             <svg class="icon"><use href="#i-save"/></svg>
           </button>
-          <span class="tooltip" role="tooltip">Enregistrer <kbd>Ctrl S</kbd></span>
+          <span class="tooltip" role="tooltip">Save <kbd>Ctrl S</kbd></span>
         </div>
         <div class="tip-wrap">
-          <button id="btn-save-as" class="icon-btn" type="button" aria-label="Enregistrer sous (Ctrl+Maj+S)">
+          <button id="btn-save-as" class="icon-btn" type="button" aria-label="Save as (Ctrl+Shift+S)">
             <svg class="icon"><use href="#i-save-as"/></svg>
           </button>
-          <span class="tooltip" role="tooltip">Enregistrer sous <kbd>Ctrl ⇧ S</kbd></span>
+          <span class="tooltip" role="tooltip">Save as <kbd>Ctrl ⇧ S</kbd></span>
         </div>
       </div>
 
       <div class="separator" aria-hidden="true"></div>
 
       <div class="tip-wrap">
-        <button id="btn-theme" class="icon-btn" type="button" aria-label="Changer de thème">
+        <button id="btn-theme" class="icon-btn" type="button" aria-label="Toggle theme">
           <svg class="icon"><use id="theme-icon" href="#i-moon"/></svg>
         </button>
-        <span class="tooltip" role="tooltip">Thème clair / sombre</span>
+        <span class="tooltip" role="tooltip">Light / dark theme</span>
       </div>
 
-      <div class="segmented" role="tablist" aria-label="Mode d'affichage">
+      <div class="segmented" role="tablist" aria-label="View mode">
         <span class="seg-thumb" aria-hidden="true"></span>
-        <button role="tab" id="tab-editer" aria-selected="true" aria-controls="panel-editer" tabindex="0" type="button">Éditer</button>
-        <button role="tab" id="tab-apercu" aria-selected="false" aria-controls="panel-apercu" tabindex="-1" type="button">Aperçu</button>
+        <button role="tab" id="tab-editer" aria-selected="true" aria-controls="panel-editer" tabindex="0" type="button">Edit</button>
+        <button role="tab" id="tab-apercu" aria-selected="false" aria-controls="panel-apercu" tabindex="-1" type="button">Preview</button>
       </div>
     </div>
   </header>
@@ -91,7 +91,7 @@
       <svg class="icon" aria-hidden="true"><use href="#i-error"/></svg>
       <span id="error-text"></span>
     </div>
-    <button id="btn-dismiss-error" class="banner-close" type="button" aria-label="Fermer la notification d'erreur">
+    <button id="btn-dismiss-error" class="banner-close" type="button" aria-label="Dismiss error notification">
       <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
     </button>
   </div>
@@ -99,12 +99,12 @@
   <main id="main">
     <div id="canvas" class="canvas is-edit">
       <section role="tabpanel" id="panel-editer" aria-labelledby="tab-editer" class="panel panel-edit is-empty">
-        <label for="markdown-input" class="sr-only">Éditeur Markdown</label>
+        <label for="markdown-input" class="sr-only">Markdown editor</label>
         <textarea id="markdown-input" class="editor" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
         <div class="empty" aria-hidden="true">
           <img src="assets/logo.png" alt="" class="icon" />
-          <p class="empty-title">Une page blanche.</p>
-          <p class="empty-hint">Écrivez en Markdown, ou <kbd>Ctrl O</kbd> pour ouvrir un fichier.</p>
+          <p class="empty-title">A blank page.</p>
+          <p class="empty-hint">Write in Markdown, or press <kbd>Ctrl O</kbd> to open a file.</p>
         </div>
       </section>
       <section role="tabpanel" id="panel-apercu" aria-labelledby="tab-apercu" class="panel" hidden>
@@ -115,7 +115,7 @@
 
   <footer class="statusbar" aria-live="off">
     <span id="stat-pos" class="stat-pos">Ln 1, Col 1</span>
-    <span id="stat-count" class="stat-count">0 mot · 0 caractère</span>
+    <span id="stat-count" class="stat-count">0 words · 0 characters</span>
   </footer>
 </div>
 
@@ -126,9 +126,9 @@
       <p id="dialog-body"></p>
     </div>
     <div class="dialog-actions">
-      <button id="btn-discard" type="button" class="btn btn-text">Fermer sans enregistrer</button>
-      <button id="btn-cancel" type="button" class="btn btn-outline">Annuler</button>
-      <button id="btn-confirm-save" type="button" class="btn btn-primary">Enregistrer</button>
+      <button id="btn-discard" type="button" class="btn btn-text">Close without saving</button>
+      <button id="btn-cancel" type="button" class="btn btn-outline">Cancel</button>
+      <button id="btn-confirm-save" type="button" class="btn btn-primary">Save</button>
     </div>
   </div>
 </div>

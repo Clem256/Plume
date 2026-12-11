@@ -129,7 +129,3 @@ assets/         logo and banner
 prototype/      reference HTML mockups
 install.sh      application menu integration
 ```
-
-## License
-
-No license has been chosen yet: all rights reserved by default.

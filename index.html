@@ -3,7 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
   <title>Plume</title>
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("plume-theme"); } catch (e) {}
+      if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
 </head>
 <body>
 <svg class="sprite" width="0" height="0" aria-hidden="true">
@@ -14,22 +23,22 @@
     <symbol id="i-save-as" viewBox="0 0 24 24"><path d="M13 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v3"/><path d="M7 3v5h8"/><path d="M7 21v-6h4"/><path d="M18.4 12.6a1.8 1.8 0 1 1 2.6 2.6L16 20l-3.5.9.9-3.5z"/></symbol>
     <symbol id="i-error" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></symbol>
     <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></symbol>
   </defs>
 </svg>
 
-<div id="app">
+<div id="app" data-mode="edit">
   <header class="header">
     <div class="header-left">
-          <span class="logo" aria-hidden="true">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"></path>
-              <line x1="16" y1="8" x2="2" y2="22"></line>
-              <line x1="17.5" y1="15" x2="9" y2="15"></line>
-            </svg>
-          </span>
-      <span id="doc-filename" class="filename">sans-titre.md</span>
-      <span id="unsaved-dot" class="dot" title="Modifications non enregistrées" hidden></span>
-      <span id="save-status" class="status">Nouveau</span>
+      <span class="logo" aria-hidden="true">
+        <img src="assets/logo.png" alt="" class="icon" />
+      </span>
+      <div class="doc-id">
+        <span id="doc-filename" class="filename">sans-titre.md</span>
+        <span id="unsaved-dot" class="dot" title="Modifications non enregistrées" hidden></span>
+      </div>
+      <span id="save-status" class="status" data-state="new">Nouveau</span>
     </div>
 
     <div class="header-right">
@@ -38,31 +47,39 @@
           <button id="btn-new" class="icon-btn" type="button" aria-label="Nouveau (Ctrl+N)">
             <svg class="icon"><use href="#i-new"/></svg>
           </button>
-          <span class="tooltip" role="tooltip">Nouveau (Ctrl+N)</span>
+          <span class="tooltip" role="tooltip">Nouveau <kbd>Ctrl N</kbd></span>
         </div>
         <div class="tip-wrap">
           <button id="btn-open" class="icon-btn" type="button" aria-label="Ouvrir (Ctrl+O)">
             <svg class="icon"><use href="#i-open"/></svg>
           </button>
-          <span class="tooltip" role="tooltip">Ouvrir (Ctrl+O)</span>
+          <span class="tooltip" role="tooltip">Ouvrir <kbd>Ctrl O</kbd></span>
         </div>
         <div class="tip-wrap">
           <button id="btn-save" class="icon-btn" type="button" aria-label="Enregistrer (Ctrl+S)">
             <svg class="icon"><use href="#i-save"/></svg>
           </button>
-          <span class="tooltip" role="tooltip">Enregistrer (Ctrl+S)</span>
+          <span class="tooltip" role="tooltip">Enregistrer <kbd>Ctrl S</kbd></span>
         </div>
         <div class="tip-wrap">
           <button id="btn-save-as" class="icon-btn" type="button" aria-label="Enregistrer sous (Ctrl+Maj+S)">
             <svg class="icon"><use href="#i-save-as"/></svg>
           </button>
-          <span class="tooltip" role="tooltip">Enregistrer sous (Ctrl+Maj+S)</span>
+          <span class="tooltip" role="tooltip">Enregistrer sous <kbd>Ctrl ⇧ S</kbd></span>
         </div>
       </div>
 
       <div class="separator" aria-hidden="true"></div>
 
+      <div class="tip-wrap">
+        <button id="btn-theme" class="icon-btn" type="button" aria-label="Changer de thème">
+          <svg class="icon"><use id="theme-icon" href="#i-moon"/></svg>
+        </button>
+        <span class="tooltip" role="tooltip">Thème clair / sombre</span>
+      </div>
+
       <div class="segmented" role="tablist" aria-label="Mode d'affichage">
+        <span class="seg-thumb" aria-hidden="true"></span>
         <button role="tab" id="tab-editer" aria-selected="true" aria-controls="panel-editer" tabindex="0" type="button">Éditer</button>
         <button role="tab" id="tab-apercu" aria-selected="false" aria-controls="panel-apercu" tabindex="-1" type="button">Aperçu</button>
       </div>
@@ -81,15 +98,25 @@
 
   <main id="main">
     <div id="canvas" class="canvas is-edit">
-      <section role="tabpanel" id="panel-editer" aria-labelledby="tab-editer" class="panel panel-edit">
+      <section role="tabpanel" id="panel-editer" aria-labelledby="tab-editer" class="panel panel-edit is-empty">
         <label for="markdown-input" class="sr-only">Éditeur Markdown</label>
         <textarea id="markdown-input" class="editor" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+        <div class="empty" aria-hidden="true">
+          <img src="assets/logo.png" alt="" class="icon" />
+          <p class="empty-title">Une page blanche.</p>
+          <p class="empty-hint">Écrivez en Markdown, ou <kbd>Ctrl O</kbd> pour ouvrir un fichier.</p>
+        </div>
       </section>
       <section role="tabpanel" id="panel-apercu" aria-labelledby="tab-apercu" class="panel" hidden>
         <article id="markdown-preview" class="preview"></article>
       </section>
     </div>
   </main>
+
+  <footer class="statusbar" aria-live="off">
+    <span id="stat-pos" class="stat-pos">Ln 1, Col 1</span>
+    <span id="stat-count" class="stat-count">0 mot · 0 caractère</span>
+  </footer>
 </div>
 
 <div id="dialog-root" class="scrim" hidden>

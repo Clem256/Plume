@@ -34,6 +34,11 @@ const dialogBody = el<HTMLElement>("dialog-body");
 const btnDiscard = el<HTMLButtonElement>("btn-discard");
 const btnCancel = el<HTMLButtonElement>("btn-cancel");
 const btnConfirmSave = el<HTMLButtonElement>("btn-confirm-save");
+const appRoot = el<HTMLElement>("app");
+const statPos = el<HTMLElement>("stat-pos");
+const statCount = el<HTMLElement>("stat-count");
+const btnTheme = el<HTMLButtonElement>("btn-theme");
+const themeIcon = document.getElementById("theme-icon") as unknown as SVGUseElement;
 
 const appWindow = getCurrentWindow();
 
@@ -55,8 +60,67 @@ function refreshStatus(): void {
   filenameEl.textContent = doc.name;
   dotEl.hidden = !dirty;
   statusEl.textContent = dirty ? "Non enregistré" : doc.hasFile ? "Enregistré" : "Nouveau";
+  statusEl.dataset.state = dirty ? "dirty" : doc.hasFile ? "saved" : "new";
+  panelEdit.classList.toggle("is-empty", textarea.value === "");
   void appWindow.setTitle(`${dirty ? "• " : ""}${doc.name} — Plume`).catch(() => {});
+  scheduleStats();
 }
+
+/* ── Barre d'état : position du curseur et compteurs ── */
+
+let statsQueued = false;
+
+function scheduleStats(): void {
+  if (statsQueued) return;
+  statsQueued = true;
+  requestAnimationFrame(() => {
+    statsQueued = false;
+    const text = textarea.value;
+    const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+    const chars = text.length;
+    const minutes = Math.ceil(words / 220);
+    const plural = (n: number, w: string) => `${n.toLocaleString("fr-FR")} ${w}${n > 1 ? "s" : ""}`;
+    statCount.textContent =
+      `${plural(words, "mot")} · ${plural(chars, "caractère")}` + (words > 0 ? ` · ~${minutes} min` : "");
+
+    const pos = textarea.selectionStart;
+    const before = text.slice(0, pos);
+    const line = before.split("\n").length;
+    const col = pos - (before.lastIndexOf("\n") + 1) + 1;
+    statPos.textContent = `Ln ${line}, Col ${col}`;
+  });
+}
+
+/* ── Thème clair / sombre (suit le système tant que l'utilisateur n'a pas choisi) ── */
+
+function applyTheme(theme: "light" | "dark"): void {
+  document.documentElement.dataset.theme = theme;
+  themeIcon.setAttribute("href", theme === "dark" ? "#i-sun" : "#i-moon");
+}
+
+function storedTheme(): string | null {
+  try {
+    return localStorage.getItem("plume-theme");
+  } catch {
+    return null;
+  }
+}
+
+btnTheme.addEventListener("click", () => {
+  const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  applyTheme(next);
+  try {
+    localStorage.setItem("plume-theme", next);
+  } catch {
+    /* stockage indisponible : le choix vaut pour cette session */
+  }
+});
+
+const systemDark = matchMedia("(prefers-color-scheme: dark)");
+systemDark.addEventListener("change", (e) => {
+  if (!storedTheme()) applyTheme(e.matches ? "dark" : "light");
+});
+applyTheme(document.documentElement.dataset.theme === "dark" ? "dark" : "light");
 
 function showError(error: unknown): void {
   bannerText.textContent = typeof error === "string" ? error : String(error);
@@ -89,6 +153,7 @@ function switchMode(mode: Mode): void {
   panelEdit.hidden = !edit;
   panelPreview.hidden = edit;
   canvas.classList.toggle("is-edit", edit);
+  appRoot.dataset.mode = mode;
   if (edit) {
     textarea.focus();
   } else {
@@ -225,6 +290,7 @@ el("btn-save-as").addEventListener("click", () => void actionSaveAs());
 el("btn-dismiss-error").addEventListener("click", hideError);
 
 textarea.addEventListener("input", refreshStatus);
+for (const ev of ["keyup", "click", "select"] as const) textarea.addEventListener(ev, scheduleStats);
 
 tabEdit.addEventListener("click", () => switchMode("edit"));
 tabPreview.addEventListener("click", () => switchMode("preview"));

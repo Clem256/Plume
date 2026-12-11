@@ -13,9 +13,11 @@
     "withGlobalTauri": true,
     "windows": [
       {
-        "title": "plume",
-        "width": 800,
-        "height": 600
+        "title": "Plume",
+        "width": 960,
+        "height": 700,
+        "minWidth": 480,
+        "minHeight": 360
       }
     ],
     "security": {

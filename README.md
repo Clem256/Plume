@@ -1,86 +1,135 @@
 # Plume
 
-**Plume** est un éditeur Markdown de bureau léger, pensé d’abord pour Linux. Il doit permettre d’ouvrir un fichier `.md` au double-clic, de le lire confortablement, de le modifier et de l’enregistrer sans fonctionnalités superflues.
+**Plume** is a lightweight desktop Markdown editor, designed primarily for Linux. It opens a `.md` file on double-click, displays it comfortably, lets you edit it and save it, with no unnecessary features.
 
-> Projet en démarrage : les fonctionnalités ci-dessous décrivent la cible du MVP et ne sont pas encore nécessairement implémentées.
+## Features
 
-## Objectifs
+- Opens a `.md` / `.markdown` file passed as an argument (double-click from the file manager).
+- New document (`Ctrl+N`), open (`Ctrl+O`), save (`Ctrl+S`), save as (`Ctrl+Shift+S`).
+- Editing in a simple text area, Markdown preview (tables, strikethrough, task lists).
+- Edit / Preview toggle, light / dark theme.
+- Unsaved-changes indicator and confirmation before closing.
+- Clear error messages on read and write failures.
+- Single instance: opening another file reuses the existing window.
 
-- Rester léger et rapide au lancement.
-- Fonctionner sur CachyOS, Arch Linux et, à terme, les principales distributions Linux.
-- S’intégrer au bureau Linux pour ouvrir les fichiers Markdown depuis le gestionnaire de fichiers.
-- Garder une interface simple, centrée sur le document.
+## Privacy and security
 
-## Stack envisagée
+- Plume **makes no network requests**: no HTTP client, no telemetry, no remote resources.
+- Raw HTML in a document is displayed as text, never executed.
+- Images are not loaded in the preview.
+- Links open only on click, only for `http`, `https` and `mailto`, in the system's default browser.
+- Files larger than 10 MB or not valid UTF-8 are rejected.
 
-- **Tauri 2** pour l’application de bureau et le pont avec le système.
-- **Rust** pour la logique native et les opérations sur les fichiers.
-- **HTML, CSS et TypeScript sans framework** pour l’interface initiale.
-- **`pulldown-cmark`** pour convertir le Markdown en HTML côté Rust.
-- Pas de CodeMirror pour le MVP : commencer avec une zone d’édition native simple. Un éditeur spécialisé pourra être évalué plus tard si nécessaire.
+## Tech stack
 
-Sous Linux, Tauri s’appuie sur **WebKitGTK**. Son installation peut être requise pour le développement ou selon le format de distribution choisi.
+- [Tauri 2](https://tauri.app) (Rust) for the desktop app.
+- [`pulldown-cmark`](https://crates.io/crates/pulldown-cmark) for Markdown rendering on the Rust side.
+- Plain HTML, CSS and TypeScript (no framework), built with Vite.
 
-## Fonctionnalités du MVP
+## Requirements
 
-- [ ] Ouvrir un fichier `.md` ou `.markdown` passé à l’application, notamment depuis un double-clic.
-- [ ] Créer un nouveau document Markdown, notamment avec `Ctrl+N`.
-- [ ] Éditer le contenu dans une zone de texte simple.
-- [ ] Afficher un aperçu Markdown lisible, avec possibilité de basculer entre édition et aperçu.
-- [ ] Enregistrer un document existant avec `Ctrl+S`.
-- [ ] Proposer « Enregistrer sous… » pour enregistrer un nouveau document, avec `.md` comme extension par défaut.
-- [ ] Afficher l’état non enregistré du document.
-- [ ] Avertir avant de quitter ou de fermer le document si des modifications ne sont pas enregistrées.
-- [ ] Gérer proprement les erreurs de lecture et d’écriture, avec un message compréhensible.
-- [ ] Ajouter l’intégration Linux (`.desktop` et association MIME) pour proposer Plume comme application pour les fichiers Markdown.
+- **Rust** (2024 edition, so a recent version): <https://rustup.rs>
+- **Node.js** and **npm**
+- **Tauri system dependencies** (including WebKitGTK):
 
-## Hors périmètre du MVP
+Arch Linux / CachyOS:
 
-- Édition collaborative ou synchronisation cloud.
-- Gestion avancée de bibliothèques et de dossiers de notes.
-- Extensions, plugins ou fonctionnalités de type wiki.
-- Éditeur enrichi complexe.
-- Mise en forme personnalisée du Markdown au-delà d’un aperçu lisible.
+```bash
+sudo pacman -S --needed webkit2gtk-4.1 base-devel curl wget file openssl \
+  appmenu-gtk-module libappindicator-gtk3 librsvg xdotool
+```
 
-## Sécurité de l’aperçu
+Debian / Ubuntu:
 
-L’aperçu ne doit pas exécuter de contenu actif provenant du document. Le HTML brut intégré au Markdown doit être désactivé ou nettoyé avant affichage. Les liens et images locaux devront être traités avec prudence et ne pas permettre l’accès arbitraire au système de fichiers.
+```bash
+sudo apt install libwebkit2gtk-4.1-dev build-essential curl wget file \
+  libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev
+```
 
-## TODO
+Other distributions: see <https://tauri.app/start/prerequisites/>.
 
-### Mise en place
+## Clone and install
 
-- [ ] Créer le squelette Tauri 2 + Rust avec une interface TypeScript minimale.
-- [ ] Définir les commandes Tauri strictement nécessaires et leurs permissions.
-- [ ] Choisir et documenter les commandes de développement et de build.
+```bash
+git clone https://github.com/Clem256/Plume
+cd plume
+npm install
+```
 
-### Édition et aperçu
+## Development
 
-- [ ] Ajouter l’ouverture d’un fichier transmis au lancement.
-- [ ] Ajouter l’édition du texte et le suivi des modifications.
-- [ ] Générer l’aperçu avec `pulldown-cmark`.
-- [ ] Désactiver ou sécuriser le HTML brut dans les documents.
-- [ ] Ajouter la sauvegarde et le raccourci `Ctrl+S`.
-- [ ] Prévenir les pertes de modifications non enregistrées.
+```bash
+npm run tauri dev
+```
 
-### Intégration et distribution Linux
+Starts Vite on `localhost:1420` and opens the Plume window with hot reload.
 
-- [ ] Enregistrer l’application comme gestionnaire de fichiers Markdown (`.desktop` et MIME).
-- [ ] Vérifier le lancement par double-clic avec un chemin contenant des espaces et des caractères accentués.
-- [ ] Tester sur CachyOS/Arch Linux.
-- [ ] Documenter les dépendances Linux, dont WebKitGTK.
-- [ ] Évaluer les formats de distribution : paquet Arch/AUR, AppImage ou Flatpak.
+## Build the binary
 
-### Qualité
+```bash
+npm run tauri build -- --no-bundle
+```
 
-- [ ] Ajouter des tests pour le rendu Markdown et les opérations sur les fichiers.
-- [ ] Tester les fichiers vides, volumineux, illisibles et en lecture seule.
-- [ ] Documenter l’installation, l’utilisation et les limites connues.
+The binary is produced at:
 
-## Développement
+```
+src-tauri/target/release/plume
+```
 
-Le projet est en phase de cadrage ; les instructions de compilation seront ajoutées avec le squelette de l’application.
+Without `--no-bundle`, Tauri also generates packages (`.deb`, `.rpm`, AppImage) in `src-tauri/target/release/bundle/`.
 
-## Licence
+### The binary is self-contained
 
-Aucune licence n’a encore été choisie. Le dépôt étant privé, les conditions de réutilisation restent à définir.
+The front end is embedded in the executable. Once built, you can copy `plume` anywhere and **delete the source code**: it keeps working. It only depends on WebKitGTK being installed on the system.
+
+```bash
+mkdir -p ~/.local/bin
+cp src-tauri/target/release/plume ~/.local/bin/plume
+```
+
+Make sure `~/.local/bin` is in your `PATH`. For a system-wide install:
+
+```bash
+sudo install -m755 src-tauri/target/release/plume /usr/local/bin/plume
+```
+
+> Copy the binary **before** deleting the project folder: it lives in `src-tauri/target/`.
+
+## Linux desktop integration
+
+Once the binary is in your `PATH`, install the icon and menu entry:
+
+```bash
+bash install.sh
+```
+
+The script copies the icon to `~/.local/share/icons/` and `plume.desktop` to `~/.local/share/applications/`. It does **not** install the binary.
+
+To make Plume the default application for Markdown files:
+
+```bash
+xdg-mime default plume.desktop text/markdown
+```
+
+## Uninstall
+
+```bash
+rm -f ~/.local/bin/plume \
+      ~/.local/share/applications/plume.desktop \
+      ~/.local/share/icons/hicolor/256x256/apps/plume.png
+```
+
+## Project structure
+
+```
+src/            TypeScript interface (main.ts, api.ts, styles.css)
+src-tauri/      Rust application (commands, files, Markdown rendering)
+packaging/      .desktop file
+assets/         logo and banner
+prototype/      reference HTML mockups
+install.sh      application menu integration
+```
+
+## License
+
+No license has been chosen yet: all rights reserved by default.

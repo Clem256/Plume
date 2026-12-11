@@ -171,7 +171,7 @@ function setDocument(name: string, content: string, hasFile: boolean): void {
   textarea.scrollTop = 0;
   textarea.setSelectionRange(0, 0);
   hideError();
-  switchMode("edit");
+  switchMode(hasFile ? "preview" : "edit");
   refreshStatus();
 }
 
